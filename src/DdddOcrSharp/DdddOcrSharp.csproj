@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>DdddOcrSharp</AssemblyName>
+    <RootNamespace>DdddOcrSharp</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>NU1701</NoWarn>
+
+    <!-- NuGet 包元数据 -->
+    <PackageId>DdddOcrSharp</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>DdddOcrSharp Contributors</Authors>
+    <Description>ddddocr 的纯 C# 跨平台移植，基于 ONNX Runtime + SkiaSharp 实现验证码识别、目标检测、滑块匹配。</Description>
+    <PackageTags>ddddocr;ocr;captcha;onnx;skia;deep-learning;verification-code</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/your-org/DdddOcrSharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <!-- 排除 samples 目录，避免库项目编译示例代码 -->
+  <ItemGroup>
+    <Compile Remove="samples\**" />
+    <None Remove="samples\**" />
+    <EmbeddedResource Remove="samples\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.27.1" />
+    <PackageReference Include="SkiaSharp" Version="3.116.1" />
+    <!-- 提供与 AddSlideCaptcha 同风格的 DI 扩展方法 AddDdddOcr（仅需轻量 Abstractions） -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- ddddocr 模型文件，运行时从 onnxs/ 加载 -->
+    <None Update="onnxs\*.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- 字符集侧车文件（与模型配套，由 ddddocr charsets.py 提取） -->
+    <None Update="onnxs\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

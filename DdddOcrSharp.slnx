@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="samples/DdddOcrSharp.Demo/DdddOcrSharp.Demo.csproj" />
+  <Project Path="src/DdddOcrSharp/DdddOcrSharp.csproj" />
+</Solution>
