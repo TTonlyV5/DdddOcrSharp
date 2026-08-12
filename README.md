@@ -196,7 +196,7 @@ dotnet run --project samples/DdddOcrSharp.Demo
 
 ## ⚠️ 注意事项
 
-1. **模型文件较大**（约 50-90 MB），请勿提交到 Git 仓库（已在 `.gitignore` 中排除 `.onnx` 文件）
+1. **模型文件较大**（约 50-90 MB）
 2. **字符集文件必须与模型配套**：`common.onnx` ↔ `common_charset.json`，`common_old.onnx` ↔ `common_old_charset.json`
 3. **线程安全**：`DdddOcrSimple` / `DdddOcr` 内部线程安全，推荐注册为单例复用
 4. **GPU 加速**：构造函数中传入 `useGpu: true` 可启用 CUDA 推理（需安装 CUDA 版 ONNX Runtime）
